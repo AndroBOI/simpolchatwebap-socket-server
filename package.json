@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "dev": "nodemon server.ts"
+    "dev": "nodemon src/server.ts"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
@@ -12,6 +12,8 @@
     "typescript": "^6.0.3"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.103.3",
+    "dotenv": "^17.4.2",
     "socket.io": "^4.8.3"
   }
 }
