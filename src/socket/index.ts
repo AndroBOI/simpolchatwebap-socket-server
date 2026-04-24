@@ -49,6 +49,15 @@ export const setupSocket = (io: Server) => {
       },
     );
 
+    socket.on("mark_read", async (data: { conversation_id: string }) => {
+      await supabase
+        .from("messages")
+        .update({ read_at: new Date().toISOString() })
+        .eq("conversation_id", data.conversation_id)
+        .neq("sender_id", user_id)
+        .is("read_at", null);
+    });
+
     socket.on("disconnect", async () => {
       console.log(`User disconnected: ${user_id} (socket id: ${socket.id})`);
       await supabase
