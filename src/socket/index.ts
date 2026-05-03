@@ -17,6 +17,7 @@ export const setupSocket = (io: Server) => {
       .update({ status: "online", last_seen: new Date().toISOString() })
       .eq("id", user_id);
 
+
     const { data: participants } = await supabase
       .from("conversation_participants")
       .select("conversation_id")
@@ -50,12 +51,16 @@ export const setupSocket = (io: Server) => {
     );
 
     socket.on("mark_read", async (data: { conversation_id: string }) => {
-      await supabase
+      const { error } = await supabase
         .from("messages")
         .update({ read_at: new Date().toISOString() })
         .eq("conversation_id", data.conversation_id)
         .neq("sender_id", user_id)
         .is("read_at", null);
+
+      if (!error) {
+        socket.emit("marked_read", data.conversation_id);
+      }
     });
 
     socket.on("disconnect", async () => {
